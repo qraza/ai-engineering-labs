@@ -1,0 +1,12 @@
+- input: "The delivery was quick and the food was great!"
+  expected: positive
+- input: "My order arrived cold and two items were missing."
+  expected: negative
+- input: "Oh brilliant - just the portions you need if on a diet"
+  expected: negative
+- input: "Ordered a starter, side and main"
+  expected: neutral
+- input: "They now have more vegan options."
+  expected: neutral
+- input: "Got the order wrong but gave me a free item on the next order - good customer service!"
+  expected: positive
