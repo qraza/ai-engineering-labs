@@ -1,0 +1,38 @@
+from pathlib import Path
+
+import anthropic
+import yaml
+from dotenv import load_dotenv
+
+load_dotenv()
+client = anthropic.Anthropic()
+
+PROMPT = """Classify the sentiment of this customer message.
+Answer with one word only: positive, negative or neutral.
+
+Message: {message}"""
+
+
+def classify(message: str) -> str:
+    response = client.messages.create(
+        model="claude-haiku-5-5",
+        max_tokens=10,
+        messages=[{"role": "user", "content": PROMPT.format(message=message)}],
+    )
+    response.content[0].text.strip().lower()
+
+
+def main():
+    tests_path = Path(__file__).parent / "tests.yaml"
+    # TODO: open tests_path and load it with yaml.safe_load
+
+    # TODO: loop over the tests. For each one:
+    #   - call classify() on the input
+    #   - print PASS or FAIL, with the message, expected and actual answers
+    #   - keep a count of passes
+
+    # TODO: after the loop, print the score, e.g. "Score: 5/6"
+
+
+if __name__ == "__main__":
+    main()
